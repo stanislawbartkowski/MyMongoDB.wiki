@@ -20,6 +20,8 @@ Connect as cluster admin.<br>
 | ---- | ----- |
 | rs.status() | Status
 | rs.conf() | Configuration
+| show dbs | Databases
+| show collections | Collections in database
 
 # Misc
 
