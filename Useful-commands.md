@@ -37,3 +37,4 @@ Connect as cluster admin.<br>
 | db.dropDatabase() | Delete database
 | db.createCollection("test") | Create collection
 | db.test.insert({"name":"Hello"}) | Insert
+| db.test.drop() | Drop collection
