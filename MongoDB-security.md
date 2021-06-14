@@ -72,6 +72,7 @@ roles : [] }  )
     { resource: { db : "querydb", collection:"products" }, actions: ["find"] } ], 
 roles : [] }  )<br>
 <br>
+
 > db.createRole( { role: "biRole", privileges: [ { resource: { db : "querydb", collection:"" }, actions: ["find"] } ], roles : [] }  )<br>
 
 
@@ -80,8 +81,46 @@ Users.<br>
 > db.createUser( { user: 'warehouseUser', pwd: 'secret', roles: [ { role: 'warehouseRole', db: 'querydb' } ] } );<br>
 > db.createUser( { user: 'biUser', pwd: 'secret', roles: [ { role: 'biRole', db: 'querydb' } ] } );<br>
 
+# Test
 
+Logon as *accountantUser*<br>
 
+> mongo mongodb://accountantUser:secret@kist/querydb --authenticationDatabase 'querydb'<br>
+
+> db.db.payments.find()<br>
+```
+....
+{ "_id" : ObjectId("60c7d39a30c8864abe560705"), "customerNumber" : 124, "checkNumber" : "HR86578", "paymentDate" : ISODate("2004-11-02T00:00:00Z"), "amount" : NumberDecimal("55639.66") }
+{ "_id" : ObjectId("60c7d39a30c8864abe560706"), "customerNumber" : 124, "checkNumber" : "KI131716", "paymentDate" : ISODate("2003-08-15T00:00:00Z"), "amount" : NumberDecimal("111654.40") }
+{ "_id" : ObjectId("60c7d39a30c8864abe560707"), "customerNumber" : 124, "checkNumber" : "LF217299", "paymentDate" : ISODate("2004-03-26T00:00:00Z"), "amount" : NumberDecimal("43369.30") }
+{ "_id" : ObjectId("60c7d39a30c8864abe560708"), "customerNumber" : 114, "checkNumber" : "GG31455", "paymentDate" : ISODate("2003-05-20T00:00:00Z"), "amount" : NumberDecimal("45864.03") }
+
+```
+> db.orders.find()<br>
+```
+Error: error: {
+	"ok" : 0,
+	"errmsg" : "not authorized on querydb to execute command { find: \"orders\", filter: {}, lsid: { id: UUID(\"ac91b006-c635-4c5d-b1bd-11f50100bf2f\") }, $clusterTime: { clusterTime: Timestamp(1623712872, 3), signature: { hash: BinData(0, 66B966DE462020519C8B23E28BC83B46D27381B1), keyId: 6971721563477377037 } }, $db: \"querydb\" }",
+	"code" : 13,
+	"codeName" : "Unauthorized",
+	"operationTime" : Timestamp(1623712915, 3),
+	"$clusterTime" : {
+		"clusterTime" : Timestamp(1623712915, 3),
+		"signature" : {
+			"hash" : BinData(0,"ckqlypN1OBOvwFzW7q9yGQhm5Rw="),
+			"keyId" : NumberLong("6971721563477377037")
+		}
+	}
+}
+
+```
+
+Logon as *warehouseUser* <br>
+> mongo mongodb://warehouseUser:secret@kist/querydb --authenticationDatabase 'querydb'<br>
+
+> db.orders.find()<br>
+```
+```
 
 
 
