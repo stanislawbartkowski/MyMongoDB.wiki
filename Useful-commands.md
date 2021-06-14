@@ -15,5 +15,15 @@ rs0:PRIMARY>
 Connect as cluster admin.<br>
 
 > use admin<br>
-> rs.status()<br>
-> rs.conf()<br>
+
+| Command | Description |
+| ---- | ----- |
+| rs.status() | Status
+| rs.conf() | Configuration
+
+# Misc
+
+| Command | Description
+| ---- | ---------- |
+| db | Current database
+| db.dropDatabase() | Delete database
