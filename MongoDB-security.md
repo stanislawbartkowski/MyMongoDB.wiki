@@ -26,18 +26,37 @@ The database can be loaded by "mongoimport" and through a stream of "insert" com
 
 # dbAdmin and dbUser
  
-*dbAdmin* and *dbUser* role are predefined. It is a good practice to split these roles and users. Create appropropriate users in *querydb* database.<br>
+*dbAdmin* and *dbUser* role are predefined. It is a good practice to split these roles and users. Create appropriate users in *querydb* database.<br>
 
 Logon as cluster *userAdmin* user. It is the only moment where this authority is required.<br>
 
 > use querydb
 > db.createUser( { user: 'userAdmin', pwd: 'secret', roles: [ { role: 'userAdmin', db: 'querydb' } ] } );
 
-Logon as *userAdmin" in "querydb" database and create *dbAdmin* user.
+Logon as *userAdmin* in *querydb* database and create *dbAdmin* user.
 
 > mongo mongodb://userAdmin:secret@kist/querydb --authenticationDatabase 'querydb'<br>
 
 > db.createUser( { user: 'dbAdmin', pwd: 'secret', roles: [ { role: 'dbAdmin', db: 'querydb' } ] } );
+
+# Create *insertRole* and *importRole* roles and users
+
+As *userAdmin* in *querydb*
+
+> db.createRole({role:"insertRole",privileges:[{resource:{db:"querydb",collection:""},actions:["insert"]}],roles:[]})<br>
+> db.createRole({role:"importRole",privileges:[{resource:{db:"querydb",collection:""},actions:["insert","dropCollection"]}],roles:[]})<br>
+
+Create users.<br>
+> db.createUser( { user: 'insertUser', pwd: 'secret', roles: [ { role: 'insertRole', db: 'querydb' } ] } );<br>
+> db.createUser( { user: 'importUser', pwd: 'secret', roles: [ { role: 'importRole', db: 'querydb' } ] } );<br>
+
+Create collections and load all data as *importUser* user into *querydb* database.
+
+# Create business users
+
+
+
+
 
 
 
