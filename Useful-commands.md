@@ -25,6 +25,7 @@ Connect as cluster admin.<br>
 | show users | All users
 | show roles | All roles
 | db.getRoles() | Roles in the database
+| db.dropUser() | Delete user from the database
 
 
 # Misc
