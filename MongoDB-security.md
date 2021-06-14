@@ -54,6 +54,33 @@ Create collections and load all data as *importUser* user into *querydb* databas
 
 # Create business users
 
+Roles.<br>
+
+> db.createRole( { role: "accountantRole", privileges: [ 
+    { resource: { db : "querydb", collection:"payments" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"customers" }, actions: ["find"] } ],
+roles : [] }  )
+<br>
+
+> db.createRole( { role: "warehouseRole", privileges: [ 
+    { resource: { db : "querydb", collection:"customers" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"employees" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"offices" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"orders" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"orderdetails" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"productlines" }, actions: ["find"] } , 
+    { resource: { db : "querydb", collection:"products" }, actions: ["find"] } ], 
+roles : [] }  )<br>
+<br>
+> db.createRole( { role: "biRole", privileges: [ { resource: { db : "querydb", collection:"" }, actions: ["find"] } ], roles : [] }  )<br>
+
+
+Users.<br>
+> db.createUser( { user: 'accountantUser', pwd: 'secret', roles: [ { role: 'accountantRole', db: 'querydb' } ] } );<br>
+> db.createUser( { user: 'warehouseUser', pwd: 'secret', roles: [ { role: 'warehouseRole', db: 'querydb' } ] } );<br>
+> db.createUser( { user: 'biUser', pwd: 'secret', roles: [ { role: 'biRole', db: 'querydb' } ] } );<br>
+
+
 
 
 
