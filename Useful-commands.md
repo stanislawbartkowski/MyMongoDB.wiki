@@ -22,6 +22,10 @@ Connect as cluster admin.<br>
 | rs.conf() | Configuration
 | show dbs | Databases
 | show collections | Collections in database
+| show users | All users
+| show roles | All roles
+| db.getRoles() | Roles in the database
+
 
 # Misc
 
