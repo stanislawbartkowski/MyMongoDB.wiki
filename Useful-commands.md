@@ -26,6 +26,7 @@ Connect as cluster admin.<br>
 | show roles | All roles
 | db.getRoles() | Roles in the database
 | db.dropUser() | Delete user from the database
+|  db.runCommand({connectionStatus : 1}) | Current user, who am I
 
 
 # Misc
