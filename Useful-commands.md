@@ -16,3 +16,4 @@ Connect as cluster admin.<br>
 
 > use admin<br>
 > rs.status()<br>
+> rs.conf()<br>
