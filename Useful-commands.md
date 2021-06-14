@@ -38,3 +38,4 @@ Connect as cluster admin.<br>
 | db.createCollection("test") | Create collection
 | db.test.insert({"name":"Hello"}) | Insert
 | db.test.drop() | Drop collection
+| db.test.find() | List documents in the collection
