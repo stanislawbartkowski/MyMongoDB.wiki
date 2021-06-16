@@ -30,7 +30,7 @@ The database can be loaded by "mongoimport" and through a stream of "insert" com
 
 Logon as cluster *userAdmin* user. It is the only moment where this authority is required.<br>
 
-> use querydb
+> use querydb<br>
 > db.createUser( { user: 'userAdmin', pwd: 'secret', roles: [ { role: 'userAdmin', db: 'querydb' } ] } );
 
 Logon as *userAdmin* in *querydb* database and create *dbAdmin* user.
