@@ -17,7 +17,7 @@ The database can be loaded by "mongoimport" and through a stream of "insert" com
 | Role/User | Description |
 | -------- | ---------- |
 | dbAdmin | Database administrator without security authority
-| dbUser | Database security officer authorized to manage roles and users in the "querydb" database
+| userAdmin | Database security officer authorized to manage roles and users in the "querydb" database
 | insertRole | Can only insert documents 
 | importRole | Can only run "mongoimport". Except "insert" role it requires also "dropCollection" role
 | warehouseRole | Can read all collections except "payments"
@@ -26,7 +26,7 @@ The database can be loaded by "mongoimport" and through a stream of "insert" com
 
 # dbAdmin and dbUser
  
-*dbAdmin* and *dbUser* role are predefined. It is a good practice to split these roles and users. Create appropriate users in *querydb* database.<br>
+*dbAdmin* and *userAdmin* role are predefined. It is a good practice to split these roles and users. Create appropriate users in *querydb* database.<br>
 
 Logon as cluster *userAdmin* user. It is the only moment where this authority is required.<br>
 
