@@ -5,7 +5,8 @@ External connection to mongos.
 > mongo mongodb://clusterAdmin:c5xgfwVZwfS4u66r@localhost  --authenticationDatabase 'admin'
 
 Local connection to ReplicaSet. Logon to hostname shell and run the same command.<br>
-> mongo mongodb://clusterAdmin:c5xgfwVZwfS4u66r@localhost  --authenticationDatabase 'admin'
+
+> (to be filled)<br>
 ```
 rs0:PRIMARY> 
 ```
